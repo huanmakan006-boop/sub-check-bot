@@ -35,4 +35,29 @@ def check_sub(call):
     else:
         bot.answer_callback_query(call.id, "Вы ещё не подписаны ❌", show_alert=True)
 
-bot.infinity_polling()
+from flask import Flask, abort, request
+from waitress import serve
+import hmac
+
+app = Flask(__name__)
+secret = os.environ["WEBHOOK_SECRET"]
+
+@app.get("/")
+def health():
+    return "OK"
+
+@app.post("/telegram")
+def telegram():
+    received = request.headers.get("X-Telegram-Bot-Api-Secret-Token", "")
+    if not hmac.compare_digest(received, secret):
+        abort(403)
+    update = types.Update.de_json(request.get_json())
+    bot.process_new_updates([update])
+    return "OK"
+
+if __name__ == "__main__":
+    bot.set_webhook(
+        url=os.environ["RENDER_EXTERNAL_URL"] + "/telegram",
+        secret_token=secret,
+    )
+    serve(app, host="0.0.0.0", port=int(os.environ.get("PORT", "10000")))
