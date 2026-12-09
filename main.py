@@ -3,7 +3,7 @@ import telebot
 from telebot import types
 
 BOT_TOKEN = os.environ['BOT_TOKEN']
-CHANNEL_USERNAME = "@Tether_Hash"
+CHANNEL_USERNAME = "@TetherHashTGK"
 
 bot = telebot.TeleBot(BOT_TOKEN)
 
