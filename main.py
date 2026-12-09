@@ -23,7 +23,7 @@ def send_subscribe_prompt(chat_id):
 @bot.message_handler(commands=['start'])
 def start(message):
     if is_subscribed(message.from_user.id):
-        bot.send_message(message.chat.id, "Добро пожаловать! Доступ открыт ✅")
+        bot.send_message(message.chat.id, "Добро пожаловать! Доступ открыт ✅\n\nОткрыть майнер 👉 https://t.me/TetherMiner_bot ✅")
     else:
         send_subscribe_prompt(message.chat.id)
 
@@ -31,7 +31,7 @@ def start(message):
 def check_sub(call):
     if is_subscribed(call.from_user.id):
         bot.answer_callback_query(call.id, "Подписка подтверждена!")
-        bot.send_message(call.message.chat.id, "Отлично, доступ открыт ✅")
+        bot.send_message(call.message.chat.id, "Отлично, доступ открыт ✅\n\nОткрыть майнер 👉 https://t.me/TetherMiner_bot")
     else:
         bot.answer_callback_query(call.id, "Вы ещё не подписаны ❌", show_alert=True)
 
