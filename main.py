@@ -11,8 +11,9 @@ def is_subscribed(user_id):
     try:
         member = bot.get_chat_member(CHANNEL_USERNAME, user_id)
         return member.status in ["member", "administrator", "creator"]
-    except Exception:
-        return False
+    except Exception as e:
+    print(f"Subscription error: {e}", flush=True)
+    return False
 
 def send_subscribe_prompt(chat_id):
     markup = types.InlineKeyboardMarkup()
